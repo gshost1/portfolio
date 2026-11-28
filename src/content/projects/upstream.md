@@ -3,7 +3,7 @@ title: Upstream reports and fixes
 summary: Bugs I found in other people's open-source agent infrastructure and reported with a minimal reproduction. Six to Vercel's eve, three fixed by the eve team so far and one more in review, and a fix PR open on Infisical.
 period: October 2026 to now
 status: three fixed upstream, more open
-order: 3
+order: 6
 stack: ["vercel/eve", "Infisical", "TypeScript", "Postgres"]
 ---
 

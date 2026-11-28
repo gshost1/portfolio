@@ -4,7 +4,7 @@ summary: Benchmarks and long-run tests for Vercel's eve agent framework, built o
 period: October 2026 to now
 status: open source
 repo: https://github.com/gshost1/eve-tokyo
-order: 2
+order: 4
 stack: ["TypeScript", "Vitest", "Python", "eve", "Vercel AI Gateway", "DigitalOcean inference", "Docker"]
 ---
 

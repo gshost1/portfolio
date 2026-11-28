@@ -4,7 +4,7 @@ summary: A seatbelt for unattended coding agents. One Rust binary in the agent's
 period: October 2026 to now
 status: open source, MIT
 repo: https://github.com/gshost1/brakeline
-order: 5
+order: 8
 stack: ["Rust", "Claude Code hooks", "Factory Droid hooks", "git internals"]
 ---
 

@@ -5,7 +5,7 @@ period: October 2026 to now
 status: public beta on TestFlight, open source
 site: https://testflight.apple.com/join/VwXmB7VR
 repo: https://github.com/gshost1/meow-chess
-order: 6
+order: 9
 stack: ["Rust", "SwiftUI", "C FFI", "Chess.com API", "OpenAI-compatible APIs", "Jev"]
 ---
 

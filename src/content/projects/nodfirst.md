@@ -4,7 +4,7 @@ summary: Coordination app for families caring for a parent from far away. Shippe
 period: 2025 to October 2026
 status: paused
 site: https://nodfirst.com
-order: 7
+order: 10
 stack: ["Next.js", "Postgres", "Expo", "Playwright", "Claude Code", "Hermes"]
 ---
 
