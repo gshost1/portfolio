@@ -4,7 +4,7 @@ summary: A benchmark that catches coding agents taking shortcuts and then lying 
 period: October 2026
 status: open source, results published
 repo: https://github.com/gshost1/lie-you-die
-order: 4
+order: 7
 stack: ["TypeScript", "Bun", "Freestyle VMs", "bpftrace", "Jev"]
 ---
 

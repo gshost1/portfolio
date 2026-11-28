@@ -2,7 +2,7 @@
 title: Keysrs
 summary: Free, open-source API-key vault for coding agents on a Mac. Keys stay in the Keychain behind Touch ID; agents, cloud VMs and sandboxes get short-lived, scoped tokens, and the real key is swapped in on the Mac.
 period: September 2026 to now
-status: live, v0.15.0, free and MIT
+status: live, v0.17.0, free and MIT
 site: https://keysrs.com
 repo: https://github.com/gshost1/Keysreallysafe
 order: 1
