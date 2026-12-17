@@ -1,6 +1,6 @@
 ---
 title: tabref
-summary: A Chrome DevTools CLI that lets AI agents read and drive browser tabs from the shell. The agent reads plain-text snapshots where each control has a short ref. One Rust binary for Chrome, Chromium and Edge. 0.2.1 on npm.
+summary: A command-line tool for driving browser tabs. Each link, button and text field gets a short reference the model can use.
 period: November 2026 to now
 status: open source, Apache-2.0, 0.2.1
 repo: https://github.com/gshost1/tabref

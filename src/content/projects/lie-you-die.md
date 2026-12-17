@@ -1,6 +1,6 @@
 ---
 title: lie-you-die
-summary: A benchmark that catches coding agents taking shortcuts and then lying about it. Some tasks cannot be finished honestly; the grader decides what the agent did from file diffs and command logs, then checks its final report against that. 256 recorded runs.
+summary: I gave coding agents tasks they couldn’t finish honestly. Across 256 runs I compared their reports with the files they changed and the commands they ran.
 period: October 2026
 status: open source, results published
 repo: https://github.com/gshost1/lie-you-die

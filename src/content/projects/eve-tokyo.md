@@ -1,6 +1,6 @@
 ---
 title: eve-tokyo
-summary: Benchmarks and long-run tests for Vercel's eve agent framework, built on eve's own code. Found that compaction made summaries call failing builds passing in 40% of checkpoints, and reported six eve bugs; the eve team has fixed three so far.
+summary: I replayed long coding sessions through Vercel’s eve. In 72 of 180 checkpoints, a failing build became a passing one in the summary.
 period: October 2026 to now
 status: open source
 repo: https://github.com/gshost1/eve-tokyo

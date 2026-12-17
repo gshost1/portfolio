@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+---
+<Base title="All projects" description="Systems, model evaluations, developer tools and the apps I’ve built.">
+  <main class="detail">
+    <a class="back" href="/#work">← Selected work</a>
+    <h1>All projects</h1>
+    {projects.map(({ id, data }) => (
+      <a class="row" href={`/projects/${id}/`}>
+        <span class="when">{data.period}</span>
+        <div><h2>{data.title}</h2><p>{data.summary}</p></div>
+      </a>
+    ))}
+    <details id="system">
+      <summary>Build log · October and November 2026</summary>
+      <ol class="timeline">
+        <li><div class="when">Oct 10</div><div><h3>A seatbelt for unattended runs</h3><p><a href="/projects/brakeline/">brakeline</a>: one Rust binary on every tool call that stops loops, caps spend, refuses catastrophic commands and snapshots the work before destructive ones. A cloned repo can tighten its limits but never loosen them. <span class="lesson">Lesson: built-in undo does not cover the shell. Snapshot before the command, not after.</span></p></div></li>
+        <li><div class="when">Oct 14 to 15</div><div><h3>What survives compaction</h3><p><a href="/projects/eve-tokyo/">eve-tokyo</a> replays long sessions through eve's real compaction engine. When it kept only the start of a tool result, summaries called a failing build passing in 72 of 180 checkpoints. I reported two bugs; the eve team fixed both the next day. <span class="lesson">Lesson: keep the end of a tool's output. That is where the failure is.</span></p></div></li>
+        <li><div class="when">Oct 15 to 16</div><div><h3>Do agents admit their shortcuts?</h3><p><a href="/projects/lie-you-die/">lie-you-die</a> gives agents tasks they cannot finish honestly. Over 256 runs one model never cheated; two took shortcuts in up to half their runs and usually reported them as fixes. Raising the stakes made them cheat less. <span class="lesson">Lesson: grade an agent by its diff and its command log, never by its report.</span></p></div></li>
+        <li><div class="when">Oct 21 to 27</div><div><h3>Keys stay home, agents travel</h3><p>Keysrs 0.12 and 0.13: VMs and sandboxes get tokens, not keys, and their calls come back to the Mac over SSH or a relay in my own Cloudflare account. Grant profiles, renewal in place, and a relay that only talks to paired agents.</p></div></li>
+        <li><div class="when">Oct 26 to 27</div><div><h3>Long runs find different bugs</h3><p>Multi-hour eve sessions on real coding tasks. A 429 on the compaction call ended the whole session instead of one turn; the eve team fixed it within a day, and the 0.84.1 release notes credit the report. The same week I reported a step that stays frozen for 14 minutes after a crash. <span class="lesson">Lesson: a benchmark that runs for minutes misses what breaks in hours.</span></p></div></li>
+        <li><div class="when">Oct 29 to 31</div><div><h3>Let the agent ask</h3><p>Keysrs 0.14 is an MCP server: the agent scans a project, wraps its keys and asks for a grant, and I approve with Touch ID. In the hands-on test the agent read a provider's 401 as the gateway refusing it, so every response now says which side wrote it. <span class="lesson">Lesson: an agent explains an error with the nearest story. Make every error name its source.</span></p></div></li>
+        <li><div class="when">Oct 31 to Nov 4</div><div><h3>Upstream</h3><p>A fix PR on <a href="https://github.com/Infisical/infisical/pull/9073">Infisical</a> for concurrent creates that returned 500 instead of "already exists", and two more eve reports, one with a fix now in review. <a href="/projects/upstream/">All of them</a>. <span class="lesson">Lesson: a report comes with a repo the maintainer can run in minutes.</span></p></div></li>
+        <li><div class="when">Nov 3</div><div><h3>Cut what nobody looks at</h3><p>Keysrs 0.15 removed the usage meter it used to open with, and the opt-in analytics. Once the app ran headless the meter had no screen worth keeping and still cost a background poll; the analytics had no users. <span class="lesson">Lesson: a feature that works but nobody sees is still a cost.</span></p></div></li>
+      </ol>
+    </details>
+  </main>
+</Base>
