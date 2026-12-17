@@ -1,5 +1,6 @@
 {
   "name": "gshost",
+  "previews": {},
   "compatibility_date": "2026-09-26",
   "routes": [
     { "pattern": "gshost.dev", "custom_domain": true },
