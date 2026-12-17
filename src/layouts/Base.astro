@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
-const { title, description = 'George Shostakovych. Founder. I build the system that ships the product.', home = false } = Astro.props;
+const { title, description = 'George Shostakovych. Systems and post-training in the San Francisco Bay Area.', home = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const showReplay = home || ['/writing/ios-simulators/', '/projects/xnulinux/'].includes(url.pathname);
 const pageTitle = title ? `${title} · George Shostakovych` : 'George Shostakovych';
 ---
 <!doctype html>
@@ -11,6 +13,14 @@ const pageTitle = title ? `${title} · George Shostakovych` : 'George Shostakovy
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url.href} />
+    <meta property="og:type" content={url.pathname.startsWith('/writing/') ? 'article' : 'website'} />
+    <meta name="twitter:card" content={showReplay ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:creator" content="@gshost2" />
+    {showReplay && <meta property="og:image" content={new URL('/writing/ios-simulators/wall-128-maps-4x.png', Astro.site).href} />}
     <meta name="color-scheme" content="dark light" />
     <script is:inline>
       (function(){try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){}})();
@@ -30,32 +40,6 @@ const pageTitle = title ? `${title} · George Shostakovych` : 'George Shostakovy
         document.documentElement.dataset.theme = next;
         try { localStorage.setItem('theme', next); } catch {}
       });
-      // scroll reveal
-      const rv = document.querySelectorAll('section, .pcard, .featured, .heat, ol.timeline li, .row');
-      rv.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = `${(i % 6) * 60}ms`; });
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-      rv.forEach((el) => io.observe(el));
-      // cursor spotlight on cards
-      document.querySelectorAll('.pcard, .featured, .heat').forEach((c) => {
-        c.classList.add('spot');
-        c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-      });
-      // magnetic icons
-      document.querySelectorAll('.icons a').forEach((a) => {
-        a.addEventListener('pointermove', (e) => { const r = a.getBoundingClientRect(); a.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.25}px)`; });
-        a.addEventListener('pointerleave', () => { a.style.transform = ''; });
-      });
-      // count-up numbers
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const cu = new IntersectionObserver((es) => es.forEach((e) => {
-        if (!e.isIntersecting) return; cu.unobserve(e.target);
-        const el = e.target, raw = el.textContent.trim(), m = raw.match(/^([\d,]+(?:\.\d+)?)(.*)$/);
-        if (!m || reduce) return;
-        const target = parseFloat(m[1].replace(/,/g, '')), dec = (m[1].split('.')[1] || '').length, suffix = m[2], t0 = performance.now(), D = 1100;
-        const step = (t) => { const k = Math.min(1, (t - t0) / D), goal = el.dataset.v != null ? parseFloat(el.dataset.v) : target, v = goal * (1 - Math.pow(1 - k, 3)); el.textContent = (dec ? v.toFixed(dec) : Math.round(v).toLocaleString()) + suffix; if (k < 1) requestAnimationFrame(step); };
-        requestAnimationFrame(step);
-      }), { threshold: 0.6 });
-      document.querySelectorAll('.stat b, .kpi b').forEach((b) => cu.observe(b));
     </script>
     <footer class="site" id="contact-footer">
       <span>© 2026 George Shostakovych</span>

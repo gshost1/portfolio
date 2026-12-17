@@ -1,6 +1,6 @@
 ---
 title: brakeline
-summary: A seatbelt for unattended coding agents. One Rust binary in the agent's hook pipeline that stops loops and runaway spend, refuses catastrophic commands, and snapshots work before destructive ones, in about 6 ms per tool call. Claude Code and Factory Droid.
+summary: A Rust tool that stops agents stuck in loops, limits spending and snapshots work before destructive commands.
 period: October 2026 to now
 status: open source, MIT
 repo: https://github.com/gshost1/brakeline

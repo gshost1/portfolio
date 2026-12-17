@@ -1,6 +1,6 @@
 ---
 title: agent-desktop (deskref)
-summary: My fork of vercel-labs/agent-desktop, a computer-use CLI for AI agents that reads apps through the accessibility tree instead of screenshots. Adds a web surface over Chrome DevTools and faster commands. 1.6.0, on npm as deskref.
+summary: I forked Vercel’s agent-desktop so a model can read controls in a desktop app and act on them from the shell.
 period: November 2026 to now
 status: open source, Apache-2.0, 1.6.0
 repo: https://github.com/gshost1/agent-desktop

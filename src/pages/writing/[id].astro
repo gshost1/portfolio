@@ -6,14 +6,20 @@ export async function getStaticPaths() {
   return posts.map((w) => ({ params: { id: w.id }, props: { w } }));
 }
 const { w } = Astro.props;
-const { Content } = await render(w);
-const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const { Content, headings } = await render(w);
+const sections = headings.filter(h => h.depth === 2);
+const minutes = Math.ceil((w.body ?? '').split(/\s+/).length / 220);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={w.data.title} description={w.data.summary}>
   <main class="detail">
     <a class="back" href="/#writing">← Writing</a>
     <h1>{w.data.title}</h1>
-    <div class="meta">{fmt(w.data.date)}</div>
+    <div class="meta">{fmt(w.data.date)} · {minutes} min read</div>
+    {sections.length >= 4 && <details>
+      <summary>On this page</summary>
+      <ol>{sections.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </details>}
     <div class="prose"><Content /></div>
   </main>
 </Base>

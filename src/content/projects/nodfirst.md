@@ -1,8 +1,8 @@
 ---
 title: NodFirst
-summary: Coordination app for families caring for a parent from far away. Shipped to the App Store, set down in September after the buyer question failed twice, picked back up in October and paused again.
+summary: Coordination app for families caring for a parent from far away. Shipped to the App Store, set down in September after the buyer question failed twice, revisited in October and discontinued.
 period: 2025 to October 2026
-status: paused
+status: discontinued
 site: https://nodfirst.com
 order: 10
 stack: ["Next.js", "Postgres", "Expo", "Playwright", "Claude Code", "Hermes"]
@@ -71,7 +71,7 @@ message to a differently sized model by risk, and
 [Night Watch](/projects/night-watch/), an overnight agent that runs its own
 model so health data stays on a server I control.
 
-No new calls came out of it, so it is paused again.
+No new calls came out of it, so I stopped working on it.
 
 ## The build, week by week
 
